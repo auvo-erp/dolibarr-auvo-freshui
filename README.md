@@ -1,6 +1,6 @@
 # AuVo FreshUI
 
-[![Neueste Version](https://img.shields.io/github/v/release/Fips81/dolibarr-auvo-freshui?label=version&sort=semver)](https://github.com/Fips81/dolibarr-auvo-freshui/releases/latest)
+[![Neueste Version](https://img.shields.io/github/v/release/auvo-erp/dolibarr-auvo-freshui?label=version&sort=semver)](https://github.com/auvo-erp/dolibarr-auvo-freshui/releases/latest)
 
 **Modernes Layout für Dolibarr.** Das Modul legt sich über das Standardtheme
 eldy und verändert nur die Darstellung, nicht die Daten:
@@ -25,9 +25,9 @@ eldy und verändert nur die Darstellung, nicht die Daten:
 Jede Funktion lässt sich in den Moduleinstellungen einzeln abschalten.
 
 Gehört zur Reihe der AuVo-Module für Dolibarr, neben
-[AuVo E-Rechnung](https://github.com/Fips81/dolibarr-auvo-erechnung)
+[AuVo E-Rechnung](https://github.com/auvo-erp/dolibarr-auvo-erechnung)
 (Ausgangsrechnungen als ZUGFeRD und XRechnung) und
-[AuVo Rechnungsimport](https://github.com/Fips81/dolibarr-auvo-rechnungsimport)
+[AuVo Rechnungsimport](https://github.com/auvo-erp/dolibarr-auvo-rechnungsimport)
 (Eingangsrechnungen). Früherer Name: FreshUI (bis 1.2.x).
 
 > AuVo FreshUI ist ein unabhängiges Modul und kein offizielles Produkt der
@@ -45,7 +45,7 @@ Gehört zur Reihe der AuVo-Module für Dolibarr, neben
 ## Installation
 
 1. `module_auvofreshui-X.Y.Z.zip` aus den
-   [Releases](https://github.com/Fips81/dolibarr-auvo-freshui/releases)
+   [Releases](https://github.com/auvo-erp/dolibarr-auvo-freshui/releases)
    herunterladen.
 2. Entpacken und den Ordner `auvofreshui/` nach `htdocs/custom/` kopieren
    (Besitzer: Webserver-Benutzer, z. B. `www-data`). Alternativ in Dolibarr
@@ -146,6 +146,6 @@ Release).
 
 AuVo FreshUI wird von auvo-design gepflegt und steht allen Dolibarr-Nutzern
 frei zur Verfügung. Fehler und Wünsche bitte als
-[GitHub-Issue](https://github.com/Fips81/dolibarr-auvo-freshui/issues)
+[GitHub-Issue](https://github.com/auvo-erp/dolibarr-auvo-freshui/issues)
 melden. Sicherheitslücken bitte nicht als Issue, sondern an
 r.vogel@auvo-design.de.
