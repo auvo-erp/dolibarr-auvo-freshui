@@ -30,6 +30,15 @@ Gehört zur Reihe der AuVo-Module für Dolibarr, neben
 [AuVo Rechnungsimport](https://github.com/auvo-erp/dolibarr-auvo-rechnungsimport)
 (Eingangsrechnungen). Früherer Name: FreshUI (bis 1.2.x).
 
+> [!WARNING]
+> **In aktiver Entwicklung – keine Gewähr, keine Haftung.**
+> Dieses Modul kann Fehler enthalten. Es wird **ohne jede Gewährleistung** bereitgestellt; eine **Haftung für
+> Schäden** aus der Nutzung ist **ausgeschlossen, soweit gesetzlich zulässig**. Es gelten die Gewährleistungs-
+> und Haftungsausschlüsse der GPL-3.0 (Abschnitte 15 und 16).
+>
+> Das Modul ändert nur die Darstellung. Stört es nach einem Dolibarr-Update, lässt es sich jederzeit
+> deaktivieren; Dolibarr läuft dann wieder im Standardtheme.
+
 > AuVo FreshUI ist ein unabhängiges Modul und kein offizielles Produkt der
 > Dolibarr Foundation. Dolibarr ist eine Marke der Dolibarr Foundation.
 
