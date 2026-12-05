@@ -131,6 +131,13 @@ Release).
   Ausklappmenüs aus Modulen (z. B. „E-Rechnung“ von AuVo E-Rechnung) haben
   jetzt dieselbe Form und Farbe wie die anderen Buttons statt des
   eldy-Stils (Issue #1).
+- Eigene Akzentfarbe für den Dunkelmodus (Issue #1): In den Einstellungen
+  lässt sich zusätzlich eine Farbe nur für den dunklen Modus wählen. Ohne sie
+  gilt die Akzentfarbe in beiden Modi. Schrift- und Linkfarben werden für
+  jede der beiden Farben getrennt lesbar berechnet.
+- Neue Standard-Akzentfarbe: ein dunkleres Cyan (`#0e7490`) statt `#00ffff`,
+  mit weißer Schrift auf Buttons (Issue #1). Wer die Akzentfarbe schon einmal
+  gespeichert hat, behält seine Farbe.
 
 ### 1.3.0
 

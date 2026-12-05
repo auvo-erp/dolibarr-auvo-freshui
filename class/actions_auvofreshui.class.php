@@ -15,6 +15,9 @@
  */
 class ActionsAuvofreshui
 {
+	/** Default accent colour (dark cyan; white button text reaches 5.4:1). */
+	const DEFAULT_ACCENT = '#0e7490';
+
 	/** @var string */
 	public $resprints = '';
 	/** @var string[] */
@@ -43,15 +46,11 @@ class ActionsAuvofreshui
 			return 0;
 		}
 
-		$accent = getDolGlobalString('AUVOFRESHUI_ACCENT', '#00ffff');
-		if (!preg_match('/^#[0-9a-fA-F]{6}$/', $accent)) {
-			$accent = '#00ffff';
-		}
-		$r = hexdec(substr($accent, 1, 2));
-		$g = hexdec(substr($accent, 3, 2));
-		$b = hexdec(substr($accent, 5, 2));
-		$strong = sprintf('#%02x%02x%02x', (int) ($r * 0.62), (int) ($g * 0.62), (int) ($b * 0.62));
-		$vars = self::accentVars($r, $g, $b, $accent, $strong);
+		$accent = self::validColor(getDolGlobalString('AUVOFRESHUI_ACCENT'), self::DEFAULT_ACCENT);
+		$vars = self::accentVarsFor($accent);
+		// Own accent for dark mode (Issue #1), empty = the same as in light mode
+		$accentDark = self::validColor(getDolGlobalString('AUVOFRESHUI_ACCENT_DARK'), '');
+		$varsDark = ($accentDark !== '' && strcasecmp($accentDark, $accent) !== 0) ? self::accentVarsFor($accentDark) : '';
 
 		if ($isLogin) {
 			if (!getDolGlobalInt('AUVOFRESHUI_LOGIN', 1)) {
@@ -128,7 +127,7 @@ class ActionsAuvofreshui
 			$data['search'] = dol_buildpath('/auvofreshui/ajax/search.php', 1);
 		}
 
-		$out = '<style'.$nonce.'>html.fu-on{'.$vars.'}</style>'."\n";
+		$out = '<style'.$nonce.'>html.fu-on{'.$vars.'}'.($varsDark !== '' ? 'html.fu-on.fu-dark{'.$varsDark.'}' : '').'</style>'."\n";
 		// localStorage keys keep the old prefix "freshui." so dark mode and the
 		// collapsed menu survive the rename to AuVo FreshUI (also in freshui.js).
 		$out .= '<script'.$nonce.'>(function(){var d=document.documentElement,c=d.classList;c.add("fu-on");'
@@ -201,10 +200,38 @@ class ActionsAuvofreshui
 	}
 
 	/**
+	 * A colour setting as #rrggbb, or the fallback when empty or invalid.
+	 *
+	 * @param  string $value    Stored value
+	 * @param  string $fallback Fallback
+	 * @return string
+	 */
+	public static function validColor($value, $fallback)
+	{
+		$value = trim((string) $value);
+		return preg_match('/^#[0-9a-fA-F]{6}$/', $value) ? strtolower($value) : $fallback;
+	}
+
+	/**
+	 * CSS custom properties for one accent colour (see accentVars()).
+	 *
+	 * @param  string $accent Accent as #rrggbb
+	 * @return string         Declarations without selector and braces
+	 */
+	public static function accentVarsFor($accent)
+	{
+		$r = hexdec(substr($accent, 1, 2));
+		$g = hexdec(substr($accent, 3, 2));
+		$b = hexdec(substr($accent, 5, 2));
+		$strong = sprintf('#%02x%02x%02x', (int) ($r * 0.62), (int) ($g * 0.62), (int) ($b * 0.62));
+		return self::accentVars($r, $g, $b, $accent, $strong);
+	}
+
+	/**
 	 * CSS custom properties derived from the accent colour.
 	 *
 	 * Besides the accent itself, readable variants are computed so that any
-	 * accent colour works (the default #00ffff is very bright):
+	 * accent colour works, also a very bright one such as #00ffff:
 	 *  - --fu-on-accent / --fu-on-accent-strong: text colour on accent-coloured
 	 *    buttons (normal / hover), white or dark, whichever contrasts more;
 	 *  - --fu-accent-text: accent darkened until it reaches 4.5:1 on the light

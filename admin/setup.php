@@ -21,6 +21,7 @@ if (!$res) {
 	die("Include of main fails");
 }
 require_once DOL_DOCUMENT_ROOT.'/core/lib/admin.lib.php';
+require_once __DIR__.'/../class/actions_auvofreshui.class.php';
 
 /** @var Translate $langs */
 /** @var User $user */
@@ -35,15 +36,15 @@ if (!$user->admin) {
 $action = GETPOST('action', 'aZ09');
 
 if ($action == 'update') {
-	$accent = GETPOST('AUVOFRESHUI_ACCENT', 'alphanohtml');
-	if (!preg_match('/^#[0-9a-fA-F]{6}$/', $accent)) {
-		$accent = '#00ffff';
-	}
+	$accent = ActionsAuvofreshui::validColor(GETPOST('AUVOFRESHUI_ACCENT', 'alphanohtml'), ActionsAuvofreshui::DEFAULT_ACCENT);
+	// Own accent for dark mode only when switched on (Issue #1), else empty = same as light mode
+	$accentDark = GETPOSTINT('AUVOFRESHUI_ACCENT_DARK_ON') ? ActionsAuvofreshui::validColor(GETPOST('AUVOFRESHUI_ACCENT_DARK', 'alphanohtml'), '') : '';
 	$dark = GETPOST('AUVOFRESHUI_DARK_DEFAULT', 'aZ09');
 	if (!in_array($dark, array('auto', 'light', 'dark'))) {
 		$dark = 'auto';
 	}
 	dolibarr_set_const($db, 'AUVOFRESHUI_ACCENT', $accent, 'chaine', 0, '', $conf->entity);
+	dolibarr_set_const($db, 'AUVOFRESHUI_ACCENT_DARK', $accentDark, 'chaine', 0, '', $conf->entity);
 	dolibarr_set_const($db, 'AUVOFRESHUI_DARK_DEFAULT', $dark, 'chaine', 0, '', $conf->entity);
 	dolibarr_set_const($db, 'AUVOFRESHUI_SIDEBAR', GETPOSTINT('AUVOFRESHUI_SIDEBAR') ? 1 : 0, 'chaine', 0, '', $conf->entity);
 	dolibarr_set_const($db, 'AUVOFRESHUI_BRAND', GETPOSTINT('AUVOFRESHUI_BRAND') ? 1 : 0, 'chaine', 0, '', $conf->entity);
@@ -60,7 +61,8 @@ if ($action == 'update') {
 llxHeader('', 'FreshUI');
 print load_fiche_titre('FreshUI', '<a href="'.DOL_URL_ROOT.'/admin/modules.php?restore_lastsearch_values=1">'.$langs->trans("BackToModuleList").'</a>', 'title_setup');
 
-$accent = getDolGlobalString('AUVOFRESHUI_ACCENT', '#00ffff');
+$accent = ActionsAuvofreshui::validColor(getDolGlobalString('AUVOFRESHUI_ACCENT'), ActionsAuvofreshui::DEFAULT_ACCENT);
+$accentDark = ActionsAuvofreshui::validColor(getDolGlobalString('AUVOFRESHUI_ACCENT_DARK'), '');
 $dark = getDolGlobalString('AUVOFRESHUI_DARK_DEFAULT', 'auto');
 
 print '<form method="POST" action="'.$_SERVER['PHP_SELF'].'">';
@@ -69,7 +71,11 @@ print '<input type="hidden" name="action" value="update">';
 print '<div class="div-table-responsive-no-min"><table class="noborder centpercent">';
 print '<tr class="liste_titre"><td>'.$langs->trans("Parameter").'</td><td>'.$langs->trans("Value").'</td></tr>';
 
-print '<tr class="oddeven"><td>'.$langs->trans("FreshuiAccent").'</td><td><input type="color" name="AUVOFRESHUI_ACCENT" value="'.dol_escape_htmltag($accent).'"></td></tr>';
+print '<tr class="oddeven"><td>'.$langs->trans("FreshuiAccent").'<br><span class="opacitymedium small">'.$langs->trans("FreshuiAccentHelp", ActionsAuvofreshui::DEFAULT_ACCENT).'</span></td><td><input type="color" name="AUVOFRESHUI_ACCENT" value="'.dol_escape_htmltag($accent).'"></td></tr>';
+
+print '<tr class="oddeven"><td>'.$langs->trans("FreshuiAccentDark").'<br><span class="opacitymedium small">'.$langs->trans("FreshuiAccentDarkHelp").'</span></td><td>';
+print '<label><input type="checkbox" name="AUVOFRESHUI_ACCENT_DARK_ON" value="1"'.($accentDark !== '' ? ' checked' : '').' onchange="this.form.AUVOFRESHUI_ACCENT_DARK.disabled=!this.checked"> '.$langs->trans("FreshuiAccentDarkOn").'</label> ';
+print '<input type="color" name="AUVOFRESHUI_ACCENT_DARK" value="'.dol_escape_htmltag($accentDark !== '' ? $accentDark : $accent).'"'.($accentDark !== '' ? '' : ' disabled').'></td></tr>';
 
 print '<tr class="oddeven"><td>'.$langs->trans("FreshuiSidebar").'<br><span class="opacitymedium small">'.$langs->trans("FreshuiSidebarHelp").'</span></td><td>';
 print '<input type="checkbox" name="AUVOFRESHUI_SIDEBAR" value="1"'.(getDolGlobalInt('AUVOFRESHUI_SIDEBAR', 1) ? ' checked' : '').'></td></tr>';
